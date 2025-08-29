@@ -12,3 +12,35 @@ body {
     background-color: #333;
     color: #fff;
 }
+
+.container {
+    height: 100vh;
+    width: 100%;
+    display: grid;
+    grid-template-columns: min(260px, 25%) 1fr max(160px, 20%);
+    grid-template-rows: 20vh 80vh;
+    grid-template-areas: 
+        "sidebar header header"
+        "sidebar cards feed"
+    ;
+}
+
+.sidebar {
+    grid-area: sidebar;
+    background-color: aqua;
+}
+
+.header {
+    grid-area: header;
+    background-color: aliceblue;
+}
+
+.cards {
+    grid-area: cards;
+    background-color: rgb(118, 207, 15);
+}
+
+.feed {
+    grid-area: feed;
+    background-color: rgb(201, 144, 59);
+}
