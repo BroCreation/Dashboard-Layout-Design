@@ -12,10 +12,14 @@ body {
     font-family: "Roboto", Arial, sans-serif;
 }
 
+li {
+    list-style-type: none;
+}
+
 .container {
     width: 100%;
     display: grid;
-    grid-template-columns: min(260px, 25%) 1fr max(160px, 20%);
+    grid-template-columns: min(280px, 25%) 1fr max(160px, 20%);
     grid-template-rows: 20vh 80vh;
     grid-template-areas: 
         "sidebar header header"
@@ -25,7 +29,7 @@ body {
 
 .sidebar {
     grid-area: sidebar;
-    background-color: #8ecae6;
+    background-color: #fff;
 }
 
 .header {
@@ -111,4 +115,52 @@ body {
     width: 50px;
     border-radius: 50%;
     background-color: black;
+}
+
+.sidebar {
+    display: grid;
+    align-content: baseline;
+    row-gap: 2em;
+    color: #333;
+}
+
+.sidebar h1,
+.nav-main li,
+.nav-other li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+}
+
+.sidebar h1 {
+    font-size: clamp(1.55em, 3.25vw, 2em);
+    gap: 0.1em;
+    padding: 0.5em 0.3em 0;
+}
+
+.nav-main li,
+.nav-other li {
+    font-weight: bold;
+    font-size: clamp(1em, 2vw, 1.2em);
+    gap: 1em;
+    padding: 0 1em;
+    margin: 0.3em 0;
+}
+
+a {
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+}
+
+h1 svg {
+    width: 1.5em;
+    height: 1.5em;
+    fill: currentColor;
+}
+
+svg {
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
 }
