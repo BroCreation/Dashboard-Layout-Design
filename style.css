@@ -5,11 +5,19 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    line-height: 1.5;
+    line-height: 1.4;
+}
+
+:root {
+    --primary-black: #333;
+    --primary-blue: #023047;
+    --primary-grey: #e2e2e2;
+    --box-shadow: 4px 4px 10px 0 rgba(0,0,0,0.1);
 }
 
 body {
     font-family: "Roboto", Arial, sans-serif;
+    font-size: 0.9rem;
 }
 
 li {
@@ -20,7 +28,7 @@ li {
     width: 100%;
     display: grid;
     grid-template-columns: min(280px, 25%) 1fr max(160px, 20%);
-    grid-template-rows: 20vh 80vh;
+    grid-template-rows: 25vh 75vh;
     grid-template-areas: 
         "sidebar header header"
         "sidebar main main"
@@ -34,12 +42,12 @@ li {
 
 .header {
     grid-area: header;
-    background-color: #023047;
+    background-color: var(--primary-blue);
 }
 
 .main {
     grid-area: main;
-    background-color: rgb(226, 226, 226);
+    background-color: var(--primary-grey);
     display: grid;
     grid-template-columns: 3fr 1fr;
     grid-template-areas: 
@@ -63,12 +71,16 @@ li {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     grid-auto-rows: 220px;
-    gap: 24px;
+    gap: 1.5em;
+    color: var(--primary-black);
 }
 
 .card {
     background-color: #fff;
-    border: 1px solid black;
+    padding: 1.25em 1em;
+    box-shadow: var(--box-shadow);
+    border-radius: 0.6em;
+    border-left: 0.6em solid var(--primary-blue);
 }
 
 .feed {
@@ -86,6 +98,7 @@ li {
     padding: 0.5em 1.5em;
     display: grid;
     border-radius: 0.4em;
+    box-shadow: var(--box-shadow);
 }
 
 .annoucements > * {
@@ -101,14 +114,18 @@ li {
     background-color: #fff;
     padding: 0.5em 1.5em;
     border-radius: 0.4em;
+    box-shadow: var(--box-shadow);
 }
 
-.trending {
+.trend {
+    margin: 1em 0;
+}
+
+.profile-box {
     display: grid;
     grid-template-columns: auto 1fr;
     gap: 1em;
     align-items: center;
-    margin: 1em 0;
 }
 
 .display-pic {
@@ -117,11 +134,98 @@ li {
     background-color: black;
 }
 
+.header {
+    padding: 1em 0;
+    display: grid;
+    align-content: center;
+    color: #fff;
+}
+
+.header-top {
+    display: grid;
+    grid-template-columns: auto 1fr repeat(3, auto);
+    align-items: center;
+    gap: 1.5em;
+    padding: 0 2.5em;
+}
+
+.header-top h3 {
+    font-size: 1.2rem;
+}
+
+.header-top label svg,
+.notification-btn svg {
+    width: 2em;
+    height: 2em;
+    transform: translateY(0.25em);
+    fill: whitesmoke;
+    cursor: pointer;
+}
+
+.header-top input[type="search"] {
+    max-width: 600px;
+    padding: 0 0.7em;
+    height: 2.1em;
+    font: inherit;
+    border-radius: 1em;
+    background-color: var(--primary-grey);
+    color: var(--primary-black);
+    border: none;
+}
+
+.header-top input[type="search"]::placeholder {
+    color: var(--primary-black);
+}
+
+.header-top .display-pic {
+    width: 3em;
+    height: 3em;
+    transform: translateY(0.25em);
+    background-color: #fff;
+}
+
+.header-bottom {
+    display: grid;
+    grid-template-columns: 1fr repeat(3, 100px);
+    align-items: center;
+    gap: 2em;
+    padding: 0.5em 3.5em;
+}
+
+.header-bottom .profile-box {
+    font-weight: bold;
+    gap: 1.5em;
+}
+
+.header-bottom .display-pic {
+    width: 4.5em;
+    height: 4.5em;
+}
+
+.action-btn {
+    font-weight: bold;
+    font-size: 1em;
+    border: none;
+    color: var(--primary-blue);
+    background-color: var(--primary-grey);
+    box-shadow: var(--box-shadow);
+    padding: 0.6em 0;
+    border-radius: 2em;
+    cursor: pointer;
+}
+
+.notification-btn {
+    background-color: transparent;
+    border: none;
+}
+
 .sidebar {
     display: grid;
     align-content: baseline;
     row-gap: 2em;
-    color: #333;
+    color: var(--primary-black);
+    overflow-y: auto;
+    padding-bottom: 2em;
 }
 
 .sidebar h1,
@@ -134,7 +238,7 @@ li {
 
 .sidebar h1 {
     font-size: clamp(1.55em, 3.25vw, 2em);
-    gap: 0.1em;
+    gap: 0.2em;
     padding: 0.5em 0.3em 0;
 }
 
@@ -144,7 +248,7 @@ li {
     font-size: clamp(1em, 2vw, 1.2em);
     gap: 1em;
     padding: 0 1em;
-    margin: 0.3em 0;
+    margin: 0.5em 0;
 }
 
 a {
